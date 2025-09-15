@@ -27,7 +27,10 @@ public class Utils {
     static  String TAG = "Utils";
 
     public static void log(String msg){
-        Log.d(TAG,msg);
+        String timestamp = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", java.util.Locale.US)
+                .format(new java.util.Date());
+        String message = msg == null ? "" : msg.replace("/DefaultLogger", "");
+        Log.d(TAG, "[" + timestamp + "] " + message);
     }
 
     public static boolean  isNetworkAvailable(Context context) {
